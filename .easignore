@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+.git/
+web-build/
+dist/
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+*.tsbuildinfo
