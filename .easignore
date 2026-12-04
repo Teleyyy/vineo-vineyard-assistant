@@ -9,3 +9,8 @@ yarn-debug.*
 yarn-error.*
 .DS_Store
 *.tsbuildinfo
+
+# Do not upload dotenv files to EAS.
+.env
+.env.*
+.env*.local

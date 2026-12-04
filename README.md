@@ -1,5 +1,7 @@
 # Vineo
 
+[![TypeScript checks](https://github.com/Teleyyy/vineo-vineyard-assistant/actions/workflows/checks.yml/badge.svg)](https://github.com/Teleyyy/vineo-vineyard-assistant/actions/workflows/checks.yml)
+
 An Expo / React Native app for people who look after a small vineyard. It
 assesses vine problems from photos, turns local weather into disease-pressure
 indicators, and keeps a spray calendar and a task log.
@@ -83,36 +85,29 @@ Two things are left out entirely:
 So: it compiles and starts, and screens backed by truncated collections will
 show short or empty lists. That is expected, not a bug.
 
-## Running it
+## Local development
 
-Requirements: Node 20+, an Expo account for device builds, an OpenWeatherMap
-key (free tier is enough) and an OpenAI key.
+Requirements: Node.js 20+ and npm. The weather and AI integrations require
+your own provider keys. Use those integrations only in a private local
+development session.
 
-```bash
-npm install
-cp .env.example .env     # then fill in your two keys
-npx expo start
-```
+    npm ci
+    cp .env.example .env
+    npx expo start --localhost
 
-For device builds, keep the keys out of `eas.json` and set them as EAS
-environment variables instead:
+Fill in the empty values in your local file as needed. For a compile-only
+check, run:
 
-```bash
-eas env:create --name EXPO_PUBLIC_OWM_KEY    --value <your key>
-eas env:create --name EXPO_PUBLIC_OPENAI_KEY --value <your key>
-```
+    npx tsc --noEmit
 
-## Keys
+## Provider keys and distributed builds
 
-Expo inlines every `EXPO_PUBLIC_*` value into the JavaScript bundle at build
-time, so anyone who installs a build can read it out. That is acceptable here,
-where you run the app with your own key, and it is the reason this repository
-carries no keys at all.
+A variable with the Expo client prefix is readable in the JavaScript bundle.
+Its visibility setting in EAS does not change that. Keep your local dotenv
+files private. A build distributed to other users needs a backend that holds
+the provider keys and calls those services on behalf of the app.
 
-It is not acceptable for a build you hand to other people. For that, the model
-calls belong behind a small backend that holds the key server-side, with only
-your own endpoint URL in the client. This repository does not include such a
-backend.
+See the [Expo environment variable documentation](https://docs.expo.dev/guides/environment-variables/).
 
 ## Limits worth knowing before you trust it
 
